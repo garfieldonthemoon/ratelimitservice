@@ -4,8 +4,11 @@ using RateLimiterService.Infrastructure.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var redisConnectionString = builder.Configuration.GetConnectionString("Redis")
+    ?? throw new InvalidOperationException("Connection string 'Redis' is required.");
+
 builder.Services.AddRateLimiterCore();
-builder.Services.AddRateLimiterStorage();
+builder.Services.AddRateLimiterStorage(redisConnectionString);
 
 var app = builder.Build();
 
